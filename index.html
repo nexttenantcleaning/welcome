@@ -255,16 +255,22 @@
   /* ── OUR WORK ── */
   #ourwork { background: #fff; }
   .work-intro { max-width: 580px; margin-bottom: 3rem; }
-  .sliders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .sliders-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  @media(max-width:900px) { .sliders-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media(max-width:580px) { .sliders-grid { grid-template-columns: 1fr; } }
   .slider-wrap {
     border-radius: var(--radius); overflow: hidden;
     border: 1px solid var(--border); position: relative;
-    aspect-ratio: 4/3; cursor: col-resize; user-select: none;
+    aspect-ratio: 3/4; cursor: col-resize; user-select: none;
   }
+  .slider-wrap.crop-center .s-after,
+  .slider-wrap.crop-center .s-before { background-position: center center; }
+  .slider-wrap.crop-bottom .s-after,
+  .slider-wrap.crop-bottom .s-before { background-position: center bottom; }
   .slider-wrap .s-after,
   .slider-wrap .s-before {
     position: absolute; inset: 0;
-    background-size: cover; background-position: center;
+    background-size: cover; background-position: center top;
   }
   .slider-wrap .s-after { z-index: 1; }
   .slider-wrap .s-before {
@@ -308,13 +314,7 @@
     border-top: 1px solid var(--border);
   }
   .slider-caption strong { color: var(--black); }
-  /* placeholder gradient fills until real photos are swapped in */
-  .ph-kitchen-before  { background: linear-gradient(135deg,#c9b89a 0%,#a89070 100%); }
-  .ph-kitchen-after   { background: linear-gradient(135deg,#f5f0e8 0%,#e8dcc8 100%); }
-  .ph-bathroom-before { background: linear-gradient(135deg,#b8b8b8 0%,#888 100%); }
-  .ph-bathroom-after  { background: linear-gradient(135deg,#f0f0f0 0%,#d8d8d8 100%); }
-  .ph-lounge-before   { background: linear-gradient(135deg,#bfaa88 0%,#9a8060 100%); }
-  .ph-lounge-after    { background: linear-gradient(135deg,#f8f4ec 0%,#ecdfc8 100%); }
+
 
   /* ── QUOTE ── */
   #quote { background: var(--black); }
@@ -590,42 +590,72 @@
     <div class="sliders-grid">
 
       <div class="fade-up">
-        <div class="slider-wrap" data-slider>
-          <div class="s-after ph-kitchen-after"></div>
-          <div class="s-before ph-kitchen-before"></div>
+        <div class="slider-wrap crop-center" data-slider>
+          <div class="s-after" style="background-image:url('BathroomAfter.jpeg');"></div>
+          <div class="s-before" style="background-image:url('BathroomBefore.jpeg');"></div>
           <div class="slider-handle"></div>
           <span class="slider-label label-before">Before</span>
           <span class="slider-label label-after">After</span>
         </div>
-        <div class="slider-caption"><strong>Kitchen</strong> — 2-bedroom apartment, Fourways</div>
+        <div class="slider-caption"><strong>Bathroom</strong> — full clean including bath, toilet & tiles</div>
       </div>
 
       <div class="fade-up" style="transition-delay:0.07s">
-        <div class="slider-wrap" data-slider>
-          <div class="s-after ph-bathroom-after"></div>
-          <div class="s-before ph-bathroom-before"></div>
+        <div class="slider-wrap crop-center" data-slider>
+          <div class="s-after" style="background-image:url('StovePlugAfter.jpeg');"></div>
+          <div class="s-before" style="background-image:url('StovePlugBefore.jpeg');"></div>
           <div class="slider-handle"></div>
           <span class="slider-label label-before">Before</span>
           <span class="slider-label label-after">After</span>
         </div>
-        <div class="slider-caption"><strong>Bathroom</strong> — 1-bedroom flat, Sandton</div>
+        <div class="slider-caption"><strong>Kitchen</strong> — stove area, plug points & tile grout</div>
       </div>
 
-      <div class="fade-up" style="transition-delay:0.14s">
-        <div class="slider-wrap" data-slider>
-          <div class="s-after ph-lounge-after"></div>
-          <div class="s-before ph-lounge-before"></div>
+      <div class="fade-up" style="transition-delay:0.11s">
+        <div class="slider-wrap crop-bottom" data-slider>
+          <div class="s-after" style="background-image:url('CupboardAfter.jpeg');"></div>
+          <div class="s-before" style="background-image:url('CupboardBefore.jpeg');"></div>
           <div class="slider-handle"></div>
           <span class="slider-label label-before">Before</span>
           <span class="slider-label label-after">After</span>
         </div>
-        <div class="slider-caption"><strong>Living area</strong> — 3-bedroom townhouse, Bryanston</div>
+        <div class="slider-caption"><strong>Cupboards</strong> — interior shelves & base cleaned</div>
+      </div>
+
+      <div class="fade-up" style="transition-delay:0.15s">
+        <div class="slider-wrap crop-center" data-slider>
+          <div class="s-after" style="background-image:url('DoorFrameAfter.jpeg');"></div>
+          <div class="s-before" style="background-image:url('DoorFrameBefore.jpeg');"></div>
+          <div class="slider-handle"></div>
+          <span class="slider-label label-before">Before</span>
+          <span class="slider-label label-after">After</span>
+        </div>
+        <div class="slider-caption"><strong>Door frames</strong> — scuff marks, dirt & grime removed</div>
+      </div>
+
+      <div class="fade-up" style="transition-delay:0.19s">
+        <div class="slider-wrap crop-center" data-slider>
+          <div class="s-after" style="background-image:url('WindowAfter.jpeg');"></div>
+          <div class="s-before" style="background-image:url('WindowBefore.jpeg');"></div>
+          <div class="slider-handle"></div>
+          <span class="slider-label label-before">Before</span>
+          <span class="slider-label label-after">After</span>
+        </div>
+        <div class="slider-caption"><strong>Windows</strong> — frames, sills & tracks cleaned</div>
+      </div>
+
+      <div class="fade-up" style="transition-delay:0.23s">
+        <div class="slider-wrap crop-center" data-slider>
+          <div class="s-after" style="background-image:url('WallAfter.jpeg');"></div>
+          <div class="s-before" style="background-image:url('WallBefore.jpeg');"></div>
+          <div class="slider-handle"></div>
+          <span class="slider-label label-before">Before</span>
+          <span class="slider-label label-after">After</span>
+        </div>
+        <div class="slider-caption"><strong>Walls</strong> — handprints & scuff marks removed</div>
       </div>
 
     </div>
-    <p style="font-size:0.82rem;color:var(--muted);margin-top:1.5rem;text-align:center;">
-      ⬆ Placeholder images — swap in real before/after photos by replacing the CSS background on each <code>.s-before</code> / <code>.s-after</code> div with <code>background-image: url('your-photo.jpg')</code>
-    </p>
   </div>
 </section>
 
